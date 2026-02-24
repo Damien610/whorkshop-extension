@@ -1,12 +1,15 @@
 import express from 'express';
 import cors from 'cors';
 
+import { runSummarizer } from './summarizer.js';
+
 const PORT = 3000;
 const app = express()
 
 app.use(cors({
     origin: [
-
+        `http://localhost:${PORT}`,
+        `http://127.0.0.1:${PORT}`
     ],
     methods: ['POST', 'GET'],
     allowedHeaders: ['Content-Type', 'Authorization'],
@@ -24,6 +27,27 @@ app.get('/', (req, res) => {
     res.send(`
         <h1>🚀 Bridge Server Opérationnel</h1>
         <p>Le serveur écoute sur le port <b>${PORT}</b>.</p>
-        <p>Prêt à recevoir des requêtes de l'extension : <code>chrome-extension://${CHROME_EXTENSION_ID}</code></p>
     `);
+});
+
+app.post('/summarize', async(req, res) => {
+    console.log("[BRIDGE] 🌉 Données reçues : ", req.body);
+
+    try {
+        console.log("[BRIDGE] 🌉 Tentative d'appel de l'Agent [SUMMARIZE]")
+        const summary = await runSummarizer(req.body.text, req.body.max_length);
+
+        console.log("[BRIDGE] 🌉 --> ✅ Résumé généré avec succès");
+        res.json({ success: true, summary });
+    } catch (error) {
+        console.error("[BRIDGE] 🌉 --> ❌ [BRIDGE] L'Agent a échoué :", error.message);
+        res.status(500).json({ error: "Erreur interne de l'agent" });
+    }
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`\n-----------------------------------------`);
+    console.log(`🚀 SERVEUR DÉMARRÉ sur http://0.0.0.0:${PORT}`);
+    console.log(`📡 Accessible depuis Windows via http://localhost:${PORT}`);
+    console.log(`-----------------------------------------\n`);
 });
