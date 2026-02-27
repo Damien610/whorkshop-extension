@@ -10,7 +10,7 @@ Créez la structure de base de l'extension et son interface pour poser des quest
 
 **Dossier** : `extension/`
 
-**Fichiers** : `manifest.json` et `popup.html`
+**Fichiers** : `manifest.json` et `popup.html` et `content.js`
 
 **Résultat attendu** : Une extension affichant un popup avec un champ de saisie
 

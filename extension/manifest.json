@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Ollama Summarist",
+  "version": "1.0",
+  "description": "Résumez n'importe quelle page avec l'IA locale",
+
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "host_permissions": [
+    "http://127.0.0.1:3000/*",
+    "http://localhost:3000/*"
+  ]
+}
