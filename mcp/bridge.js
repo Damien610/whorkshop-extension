@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 
 import { runSummarizer } from './summarizer.js';
+import {runKeywordsExtractor} from "./keywords_extractor.js";
 
 const PORT = 3000;
 const app = express()
@@ -42,6 +43,20 @@ app.post('/summarize', async(req, res) => {
     } catch (error) {
         console.error("[BRIDGE] 🌉 --> ❌ [BRIDGE] L'Agent a échoué :", error.message);
         res.status(500).json({ error: "Erreur interne de l'agent" });
+    }
+});
+
+
+app.post('/keywords', async(req, res) => {
+    const { text, max_keywords } = req.body;
+
+    if (!text) return res.status(400).json({ error: "Texte manquant" });
+
+    try {
+        const keywords = await runKeywordsExtractor(text, max_keywords || 5);
+        res.json({ success: true, keywords });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
     }
 });
 
