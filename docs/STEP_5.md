@@ -63,6 +63,10 @@ Dans `extension/content.js`, implémentez :
 3. Ouvrez la console du popup (clic droit sur popup > Inspecter)
 4. Dans la console du popup, testez :
 
+```
+allow pasting
+```
+
 ```javascript
 chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
   chrome.tabs.sendMessage(tabs[0].id, {action: "GET_TEXT"}, (response) => {
